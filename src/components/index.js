@@ -1,8 +1,8 @@
-import header from './Header/Header.jsx';
-import Logo from './Logo.jsx';
-import Logout from './Header/Logout.jsx';
-import container from './Container/Container.jsx';
-import footer from './Footer/Footer.jsx';
-
-
-export{header, Logo, Logout, container, footer};
+export { default as Button } from './Button.jsx'
+export { default as Container } from './container/container.jsx'
+export { default as Footer } from './Footer/Footer.jsx'
+export { default as Input } from './input.jsx'
+export { default as Logo } from './Logo.jsx'
+export { default as LogoutBtn } from './Header/Logout.jsx'
+export { default as PostCard } from './postcard.jsx'
+export { default as Select } from './select.jsx'
