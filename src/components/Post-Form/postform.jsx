@@ -16,7 +16,7 @@ export default function PostForm({ post }) {
     });
 
     const navigate = useNavigate();
-    const userData = useSelector((state) => state.auth.userData);
+    const userData = useSelector((state) => state.auth.getCurrentUser);
 
     const submit = async (data) => {
         if (post) {
@@ -25,12 +25,10 @@ export default function PostForm({ post }) {
             if (file) {
                 appwriteService.deleteFile(post.featuredImage);
             }
-
             const dbPost = await appwriteService.updatePost(post.$id, {
                 ...data,
                 featuredImage: file ? file.$id : undefined,
             });
-
             if (dbPost) {
                 navigate(`/post/${dbPost.$id}`);
             }
