@@ -1,1 +1,175 @@
+
 @import "tailwindcss";
+
+/* ---------- DESIGN SYSTEM ---------- */
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #182230;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --primary: #5b5bd6;
+  --primary-dark: #4545b5;
+  --surface: #ffffff;
+  --text: #182230;
+  --muted: #6b7280;
+  --border: #e8eaf2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f7f8fc;
+  color: var(--text);
+}
+
+body, button, input, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- GENERAL ---------- */
+::selection {
+  background: #dcdcff;
+  color: #24246a;
+}
+
+img {
+  max-width: 100%;
+}
+
+button:hover {
+  filter: brightness(0.97);
+}
+
+input, textarea, select {
+  max-width: 100%;
+}
+
+/* ---------- BLOG CARD ---------- */
+.blog-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(24, 34, 48, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(24, 34, 48, 0.10);
+}
+
+/* ---------- PAGE ---------- */
+.page-shell {
+  min-height: 65vh;
+  padding: 40px 0;
+}
+
+.page-heading {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ---------- BUTTON ---------- */
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 6px 16px rgba(91, 91, 214, 0.20);
+}
+
+.btn-modern:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* ---------- FORM ---------- */
+.form-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(24, 34, 48, 0.07);
+}
+
+/* ---------- CONTENT ---------- */
+.browser-css {
+  color: #374151;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.browser-css h1,
+.browser-css h2,
+.browser-css h3 {
+  color: #182230;
+  margin: 1.6em 0 0.6em;
+  line-height: 1.3;
+}
+
+.browser-css p {
+  margin: 1em 0;
+}
+
+.browser-css img {
+  border-radius: 16px;
+  margin: 24px 0;
+}
+
+.browser-css a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.browser-css blockquote {
+  border-left: 4px solid var(--primary);
+  padding-left: 20px;
+  color: #6b7280;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .page-shell {
+    padding: 24px 0;
+  }
+
+  .page-heading {
+    font-size: 2rem;
+  }
+}
