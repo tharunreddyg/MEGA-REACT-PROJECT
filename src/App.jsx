@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
+import { Outlet } from 'react-router-dom';
 import authservice from './appwrite/auth.js';
 import { login, logout } from './store/authslice.js';
 import Header from './components/Header/Header.jsx';
@@ -37,6 +38,7 @@ function App() {
       <Header />
       {loading ? <p>Loading...</p> : null}
       {authError ? <p role="alert">{authError}</p> : null}
+      {!loading ? <Outlet /> : null}
       <Footer />
     </>
   );

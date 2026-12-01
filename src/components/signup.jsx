@@ -1,9 +1,9 @@
-import react, { useState } from "react";
+import { useState } from "react";
 import { Link,useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { Button, Input, Logo } from "index.js";
+import { Button, Input, Logo } from "./index.js";
 import authservice from "../appwrite/auth";
-import { useDispatch } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { login as stateLogin } from "../store/authslice";
 function Signup() {
   const dispatch = useDispatch();
@@ -12,12 +12,12 @@ function Signup() {
   const {register, handleSubmit}=useForm();
   const signup = async (data) => {
     try {
-      const user = await authservice.createAccount(data.email, data.password);
+      const user = await authservice.createAccount(data);
       if (user) {
-        const userData = await authservice.getCurrentUser(data.email);
+        const userData = await authservice.getCurrentUser();
         if (userData) {
-          dispatch(stateLogin(userData));
-          Navigate("/dashboard");
+          dispatch(stateLogin({ userData }));
+          Navigate("/");
         }
       }
     } catch (error) {
@@ -87,3 +87,4 @@ function Signup() {
     </div>
   );
 }
+export default Signup

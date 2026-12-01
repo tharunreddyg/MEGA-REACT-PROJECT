@@ -1,9 +1,9 @@
-import react, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { login as stateLogin } from "../store/authslice";
 import { useForm } from "react-hook-form";
-import { Button, Input, Logo } from "index.js";
+import { Button, Input, Logo } from "./index.js";
 import authservice from "../appwrite/auth";
 
 function Login() {
@@ -14,11 +14,12 @@ function Login() {
 
   const login = async (data) => {
     try {
-      const session = await authservice.login(data.email, data.password);
+      const session = await authservice.login({ email: data.email, password: data.password });
       if (session) {
-        const userData = await authservice.getCurrentUser(data.email);
+        const userData = await authservice.getCurrentUser();
         if (userData){
-          dispatch(stateLogin(userData));
+          dispatch(stateLogin({ userData }));
+          navigate("/");
         }
       }
     } catch (error) {
@@ -57,7 +58,7 @@ function Login() {
                 label="Password"
                 type="password"
                 placeholder="Enter your password"
-                {...register("password", { required:True ,validate: (value) => value.length >= 6 || "Password must be at least 6 characters long" })}
+                {...register("password", { required: "Password is required", validate: (value) => value.length >= 6 || "Password must be at least 6 characters long" })}
             />
             <Button type="submit" className="w-full">
                 Sign In
@@ -67,3 +68,4 @@ function Login() {
     </div>
   );
 }
+export default Login
